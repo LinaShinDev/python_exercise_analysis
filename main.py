@@ -32,6 +32,9 @@ def main():
     # checking how much the datas are spread based on 50%
     # IQR -> 75% - 25% 지점
     # MAD -> 중앙값으로부터 얼마나 멀리 떨어져있나 측정, 극단적인 값의 영향을 적게 받음
+    # -> check how far each values are located and get the median of those values
+    # [0,2,2,4,96] ->MAD is a median of absolute deviation
+    # 이상치에 강건하다 -> robust to outliers이
     duration = df_bike["Total duration(min)"]
     print("IQR ---  ", duration.quantile(0.75) - duration.quantile(0.25))
     print("75% : ", duration.quantile(0.75)," | 25% :  ", duration.quantile(0.25))
@@ -67,8 +70,11 @@ def main():
     #plt.hist(duration) # 히스토그램 그려주는 것, bar diagram /
     # bins=10 하면 구간경계값 10개 지정, range는 데이터 범위 지정 (where)
     #plt.show()
-
     plot_duration_histogram(duration, q1, q3)
+
+
+    # Mean > median -> a few large values pull the mean upwards
+
 
 if __name__ == "__main__":
     main()
